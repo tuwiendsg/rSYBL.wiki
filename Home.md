@@ -1,0 +1,1 @@
+Please consult rSYBL's user guide <a href="https://github.com/tuwiendsg/rSYBL/wiki/User-Guide">here</a>
