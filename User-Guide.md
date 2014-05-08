@@ -1,4 +1,3 @@
-The decision module actually contains the r-SYBL TUW tool for elasticity control.
 # R-SYBL System Configuration
 
 ***
@@ -57,13 +56,14 @@ SYBL supports elasticity requirements specified either through XML descriptions.
 
 ### Runtime-based Configuration
 
-* Internal module based configuration
-For the internal-module based configuration, the rSYBL service exposes a web method called setApplicationDescriptionInfoInternalModel which has the following parameters:
-* * the cloud service descriptor, XML description, received as String (see for example the content of the file serviceDescription.xml described in 2.1)
-* * the elasticity requirements which have not been added to the description of the cloud service, in XML form
-* * the deployment descriptor, XML description, received as String (see for example the content of the deploymentDescriptor.xml file discussed above)
+1. _Internal module based configuration_
 
-* TOSCA based configuration
+For the internal-module based configuration, the rSYBL service exposes a web method called setApplicationDescriptionInfoInternalModel which has the following parameters:
+* the cloud service descriptor, XML description, received as String (see for example the content of the file serviceDescription.xml described in 2.1)
+* the elasticity requirements which have not been added to the description of the cloud service, in XML form
+* the deployment descriptor, XML description, received as String (see for example the content of the deploymentDescriptor.xml file discussed above)
+
+2 _ TOSCA based configuration_
 For the internal-module based configuration, the rSYBL service exposes a web method called setApplicationDescriptionInfoInternalModel which has as parameter the TOSCA description, including the elasticity requirements injected in the TOSCA description at the necessary level (e.g. entire cloud service, topology/sub-topology level).
 
 ***
