@@ -1,12 +1,14 @@
 The decision module actually contains the r-SYBL TUW tool for elasticity control.
-#1.	R-SYBL System Configuration
+# R-SYBL System Configuration
 
-##1.1	 Monitoring Plugin Configuration
+***
 
-###1.1.1	Ganglia Plugin 			
+1.  Monitoring Plugin Configuration
+
+* Ganglia Plugin 			
 For working with simple ganglia plugin some information has to be specified:
 
-1.1.1.1	The ganglia plugin class needs to be specified in the config file (MonitoringPlugin = at.ac.tuwien.dsg.sybl.monitorandenforcement.monitoringPlugins.gangliaMonitoring.MonitoringGangliaAPI)
+1.1.1.1 The ganglia plugin class needs to be specified in the config file (MonitoringPlugin = at.ac.tuwien.dsg.sybl.monitorandenforcement.monitoringPlugins.gangliaMonitoring.MonitoringGangliaAPI)
 
 1.1.1.2	Ganglia IP needs to be specified in the config file 
 
