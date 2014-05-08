@@ -63,7 +63,7 @@ For the internal-module based configuration, the rSYBL service exposes a web met
 * the elasticity requirements which have not been added to the description of the cloud service, in XML form
 * the deployment descriptor, XML description, received as String (see for example the content of the deploymentDescriptor.xml file discussed above)
 
-2 _ TOSCA based configuration_
+2 _TOSCA based configuration_
 For the internal-module based configuration, the rSYBL service exposes a web method called setApplicationDescriptionInfoInternalModel which has as parameter the TOSCA description, including the elasticity requirements injected in the TOSCA description at the necessary level (e.g. entire cloud service, topology/sub-topology level).
 
 ***
