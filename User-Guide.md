@@ -180,11 +180,13 @@ defaultFlavor="m1.tiny" defaultImage="728a8bfc-2af7-4e8c-a782-05e292deef81" >
 
 	<ElasticityCapability Name="openstack.scaleOut"/>
 
-</DeploymentUnit>`
+</DeploymentUnit>
+`
 
 The second difference from simple single-cloud deployment is that when specifying the effects, one needs to also describe the cloud provider on which these effects actually occur:
 
-`"scaleout":{
+`
+"scaleout":{
 		"openstack.scaleOutEffectForDataNode": {
 			"targetUnit":"DataNodeServiceUnit",
 			"effects":{
@@ -218,7 +220,8 @@ The second difference from simple single-cloud deployment is that when specifyin
 					}
 					}
 
-		},`
+		},
+`
 
 ## Development Guide
 For customizing r-SYBL in what Monitoring and Enforcement is concerned, the following steps need to be followed. 
