@@ -22,36 +22,60 @@ For working with simple ganglia plugin some information has to be specified:
 
 ### MELA Plugin 
 
-* 	The main plugin class implementing MonitoringInterface needs to be specified in the config file (MonitoringPlugin = at.ac.tuwien.dsg.mela.apis.javaAPI.MELA_API)
-
-* 	ACCESS_MACHINE_IP needs to be specified (a machine having ganglia installed with the same port as the rest of the application)
-
-* GANGLIA_PORT needs to be specified
+* 	The main plugin class implementing MonitoringInterface needs to be specified in the _config.properties_ file:
+          MonitoringPlugin =  at.ac.tuwien.dsg.rSybl.dataProcessingUnit.monitoringPlugins.melaPlugin.MELA_API
+          MonitoringServiceURL = http://MELA_HOST_IP:MELA_HOST_PORT/MELA/REST_WS
+* The user should consult the configurations needed for running MELA on the MELA <a href="https://github.com/tuwiendsg/MELA/wiki">wiki</a>.
 
 ***
 
 ## Enforcement Plugin Configuration
+Current version of rSYBL has the following plugins:
+* OpenStack, for your OpenStack-based private cloud
+* Flexiant, for controlling your application with rSYBL on <a href="www.flexiant.com">Flexiant</a> cloud, using <a href="http://www.flexiant.com/flexiant-cloud-orchestrator/">FCO</a> for controlling resources.
+* DryRun, for testing purposes. It outputs the actions rSYBL would like to enforce, without further enforcement.
 
-The OpenStack plugin class needs to be specified in the config file (EnforcementPlugin =  at.ac.tuwien.dsg.sybl.monitorandenforcement.enforcementPlugins.openstack.EnforcementOpenstackAPI)   
-Some basic information need to be specified for being able to connect to the cloud for enforcing actions:
+The OpenStack enforcement plugin needs to be specified in _config.properties_ 
+      EnforcementPlugin =  at.ac.tuwien.dsg.rSybl.cloudInteractionUnit.enforcementPlugins.openstack.EnforcementOpenstackAPI 
+      CertificateName= e.g., mycert - The name of the certificate used 
+      CertificatePath=e.g., config/mycert.pem - The path towards the certificate
+      CloudAPIType = e.g., openstack-nova -  Type of the cloud middleware used
+      CloudAPIEndpoint= e.g., in this case DSG local cloud 	 http://openstack.infosys.tuwien.ac.at:5000/v2.0 - Endpoint for accessing the cloud infrastructure
+      CloudUser= e.g., georgiana.copil - Username for accessing cloud infrastructure 
+      CloudPassword= e.g., georgianaPassword - Password for accessing cloud infrastructure  
 
-*	The name of the certificate used - CertificateName
+The Flexiant enforcement plugin needs to be specified in _config.properties_ 
+      EnforcementPlugin =  at.ac.tuwien.dsg.rSybl.cloudInteractionUnit.enforcementPlugins.flexiant.EnforcementFlexiantAPI
+      UserEmailAddress = x@domain.com - Email address of Flexiant user
+      ApiUserName=x@domain.com - User name of Flexiant user (usually matches e-mail address)
+      CustomerUUID =XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX - customer UUID on the FCO platform, can be obtained from user interface -> settings
+      Password =georgianaPassword - your password on Flexiant cloud
+      ENDPOINT_ADDRESS_PROPERTY=https://api.sd1.flexiant.net:4442  -current endpoint exposed by Flexiant
+      VdcUUID=XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX - the virtual datacenter where your application will be deployed & controlled
+      DefaultProductOfferUUID=XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX - the default type of VM which you would like to start (e.g., 886ae014-0613-3cc8-a790-16251471e624)
+      DeploymentInstanceUUID=XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX - the deployment instance to which the resources will be added
+      ClusterUUID=XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX - the current cluster where the application is deployed
+      NetworkUUID=XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX - the network which the application is using
+      SSHKey=XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX - the UUID of the ssh key with which the VMs need to start (in case one needs passwordless access to them)
 
-* 	The path towards the certificate - CertificatePath
+The DryRun enforcement plugin, used for testing purposes, needs to be specified in _config.properties_ 
+      EnforcementPlugin =  at.ac.tuwien.dsg.rSybl.cloudInteractionUnit.enforcementPlugins.dryRun.DryRunEnforcementAPI
 
-* 	Type of the cloud middleware used - CloudAPIType (in this case openstack-nova)
 
-* 	Endpoint for accessing the cloud infrastructure - CloudAPIEndpoint (in this case DSG local 
-cloud 	 http://openstack.infosys.tuwien.ac.at:5000/v2.0)
-
-* 	Username for accessing cloud infrastructure - CloudUser
-
-* 	Password for accessing cloud infrastructure – CloudPassword
 
 ## Application Specific Configurations
 
 The application-specific configuration can be sent to the rSYBL in three ways, depending on the information structure.
 
+
+### REST-WS-based Configuration
+
+1. _XML-based configuration_
+For configuring rSYBL using its predefined, simple XML descriptions, the rSYBL service exposes the following web methods to be called in this order:
+1. 
+2 _TOSCA based configuration_
+
+For the internal-module based configuration, the rSYBL service exposes a web method called setApplicationDescriptionInfoInternalModel which has as parameter the TOSCA description, including the elasticity requirements injected in the TOSCA description at the necessary level (e.g. entire cloud service, topology/sub-topology level).
 ### File-based configuration
 
 * 	The cloud service needs to be described, following the structure in the serviceDescription.xml(\analysis-engine\src\main\resources\config) example based on service units and service topologies.
@@ -60,19 +84,6 @@ SYBL supports elasticity requirements specified either through XML descriptions.
 *  Elasticity requirements can be specified in an XML either separately (see ElasticityRequirementsSpecification.xml from analysisEngine\src\main\resources) or integrated in the service description file (as for the serviceDescription.xml). If specified in separate XML description file, this needs to be stated in the config file of the Control Service (SYBLDirectives = ./config/ElasticityRequirementsSpecification.xml).  
 
 * 	The deployment description path (association between service units and snapshots, for being able to scale out when necessary) -  DeploymentDescriptionPath (e.g. config/deploymentDescription.xml)
-
-### Runtime-based Configuration
-
-1. _Internal module based configuration_
-
-For the internal-module based configuration, the rSYBL service exposes a web method called setApplicationDescriptionInfoInternalModel which has the following parameters:
-* the cloud service descriptor, XML description, received as String (see for example the content of the file serviceDescription.xml described in 2.1)
-* the elasticity requirements which have not been added to the description of the cloud service, in XML form
-* the deployment descriptor, XML description, received as String (see for example the content of the deploymentDescriptor.xml file discussed above)
-
-2 _TOSCA based configuration_
-
-For the internal-module based configuration, the rSYBL service exposes a web method called setApplicationDescriptionInfoInternalModel which has as parameter the TOSCA description, including the elasticity requirements injected in the TOSCA description at the necessary level (e.g. entire cloud service, topology/sub-topology level).
 
 ***
 
