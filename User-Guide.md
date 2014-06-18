@@ -153,13 +153,11 @@ An example of a client which follows this entire lifecycle, with two clouds, as 
 ***
 The configuration of enforcement mechanisms for the case above is (complete config file available <a href="https://github.com/tuwiendsg/rSYBL/blob/master/rSYBL-control-service-pom/rSYBL-client/rSYBL%20Python%20clients/config_multiCloud.properties">here</a>):
 
-`MultipleEnforcementPlugins = flexiant:at.ac.tuwien.dsg.rSybl.cloudInteractionUnit.enforcementPlugins.flexiant.EnforcementFlexiantAPI, openstack:at.ac.tuwien.dsg.rSybl.cloudInteractionUnit.enforcementPlugins.openstack.EnforcementOpenstackAPI
-`
+MultipleEnforcementPlugins = flexiant:at.ac.tuwien.dsg.rSybl.cloudInteractionUnit.enforcementPlugins.flexiant.EnforcementFlexiantAPI, openstack:at.ac.tuwien.dsg.rSybl.cloudInteractionUnit.enforcementPlugins.openstack.EnforcementOpenstackAPI
+
 This way, we say that we will refer to the EnforcementFlexiantAPI as flexiant, and to EnforcementOpenstackAPI as openstack, and we will use them both. 
 
 However, there are some differences in terms of effects description and deployment description. The first one is that when specifying capabilities of different nodes, one needs to specify which enforcement mechanism comes from which plugin:
-
-deploymentDescription:
 
 <DeploymentUnit serviceUnitID="EventProcessingServiceUnit" 
 defaultFlavor="m1.tiny" defaultImage="d279e72d-4bba-3c7f-8330-9ad4d29e8dfe">
