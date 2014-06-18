@@ -55,20 +55,33 @@ The OpenStack enforcement plugin needs to be specified in _config.properties_
       CloudPassword= e.g., georgianaPassword - Password for accessing cloud infrastructure  
 
 The Flexiant enforcement plugin needs to be specified in _config.properties_ 
+
       EnforcementPlugin =  at.ac.tuwien.dsg.rSybl.cloudInteractionUnit.enforcementPlugins.flexiant.EnforcementFlexiantAPI
+
       UserEmailAddress = x@domain.com - Email address of Flexiant user
+
       ApiUserName=x@domain.com - User name of Flexiant user (usually matches e-mail address)
+
       CustomerUUID =XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX - customer UUID on the FCO platform, can be obtained from user interface -> settings
+
       Password =georgianaPassword - your password on Flexiant cloud
+
       ENDPOINT_ADDRESS_PROPERTY=https://api.sd1.flexiant.net:4442  -current endpoint exposed by Flexiant
+
       VdcUUID=XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX - the virtual datacenter where your application will be deployed & controlled
+
       DefaultProductOfferUUID=XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX - the default type of VM which you would like to start (e.g., 886ae014-0613-3cc8-a790-16251471e624)
+
       DeploymentInstanceUUID=XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX - the deployment instance to which the resources will be added
+
       ClusterUUID=XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX - the current cluster where the application is deployed
+
       NetworkUUID=XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX - the network which the application is using
+
       SSHKey=XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX - the UUID of the ssh key with which the VMs need to start (in case one needs passwordless access to them)
 
 The DryRun enforcement plugin, used for testing purposes, needs to be specified in _config.properties_ 
+
       EnforcementPlugin =  at.ac.tuwien.dsg.rSybl.cloudInteractionUnit.enforcementPlugins.dryRun.DryRunEnforcementAPI
 
 
@@ -80,10 +93,10 @@ The application-specific configuration can be sent to the rSYBL in three ways, d
 
 ### REST-WS-based Configuration
 
-1. _XML-based configuration_
+#### _XML-based configuration_
 For configuring rSYBL using its predefined, simple XML descriptions, the rSYBL service exposes the following web methods to be called in this order:
 1. 
-2 _TOSCA based configuration_
+#### _TOSCA based configuration_
 
 For the internal-module based configuration, the rSYBL service exposes a web method called setApplicationDescriptionInfoInternalModel which has as parameter the TOSCA description, including the elasticity requirements injected in the TOSCA description at the necessary level (e.g. entire cloud service, topology/sub-topology level).
 ### File-based configuration
