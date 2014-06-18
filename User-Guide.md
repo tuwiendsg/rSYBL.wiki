@@ -139,7 +139,7 @@ For deploying and starting rSYBL, there are two options:
 
 _Note: in case Java version is less than 7, the following jvm options are needed -Djsse.enableSNIExtension=false -Djavax.xml.bind.JAXBContext=com.sun.xml.internal.bind.v2.ContextFactory_
 
-<a href="multiCloud"></a>
+<a id="multiCloud"></a>
 ## Multi-enforcement mechanisms/ Multi-cloud control configuration
 
 rSYBL can control services which have different service parts (e.g., service topologies/composite components) deployed on different cloud providers. Moreover, rSYBL can also use user-defined control, which can be defined following the steps in the next section, in order to control cloud services.
@@ -160,6 +160,7 @@ This way, we say that we will refer to the EnforcementFlexiantAPI as flexiant, a
 However, there are some differences in terms of effects description and deployment description. The first one is that when specifying capabilities of different nodes, one needs to specify which enforcement mechanism comes from which plugin:
 
 `
+
 <DeploymentUnit serviceUnitID="EventProcessingServiceUnit" 
 defaultFlavor="m1.tiny" defaultImage="d279e72d-4bba-3c7f-8330-9ad4d29e8dfe">
 
@@ -189,7 +190,8 @@ The description above is normally introduced not by the user, but by the deploym
 
 The second difference from simple single-cloud deployment is that when specifying the effects, one needs to also describe the cloud provider on which these effects actually occur:
 
-`
+` 
+
 "scaleout":{
 
 		"openstack.scaleOutEffectForDataNode": {
