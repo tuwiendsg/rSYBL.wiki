@@ -157,7 +157,7 @@ This way, we say that we will refer to the EnforcementFlexiantAPI as flexiant, a
 
 However, there are some differences in terms of effects description and deployment description. The first one is that when specifying capabilities of different nodes, one needs to specify which enforcement mechanism comes from which plugin:
 
-<DeploymentUnit serviceUnitID="EventProcessingServiceUnit" defaultFlavor="m1.tiny" defaultImage="d279e72d-4bba-3c7f-8330-9ad4d29e8dfe">
+`<DeploymentUnit serviceUnitID="EventProcessingServiceUnit" defaultFlavor="m1.tiny" defaultImage="d279e72d-4bba-3c7f-8330-9ad4d29e8dfe">
 
 	<AssociatedVM IP="109.231.122.250" UUID="131627fe-d5f3-3518-8bf5-7d16a932df8c"/>
 
@@ -177,7 +177,7 @@ However, there are some differences in terms of effects description and deployme
 
 	<ElasticityCapability Name="openstack.scaleOut"/>
 
-</DeploymentUnit>
+</DeploymentUnit>`
 
 ## Development Guide
 For customizing r-SYBL in what Monitoring and Enforcement is concerned, the following steps need to be followed. 
