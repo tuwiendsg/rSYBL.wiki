@@ -157,7 +157,7 @@ MultipleEnforcementPlugins = flexiant:at.ac.tuwien.dsg.rSybl.cloudInteractionUni
 
 This way, we say that we will refer to the EnforcementFlexiantAPI as flexiant, and to EnforcementOpenstackAPI as openstack, and we will use them both. 
 
-However, there are some differences in terms of effects description and deployment description. The first one is that when specifying capabilities of different nodes, one needs to specify which enforcement mechanism comes from which plugin:
+However, there are some differences in terms of effects description and deployment description. The single difference, next to adding extra plugins in config.properties, is that when specifying capabilities of different nodes, one needs to specify which enforcement mechanism comes from which plugin:
 
 <DeploymentUnit serviceUnitID="EventProcessingServiceUnit" 
 defaultFlavor="m1.tiny" defaultImage="d279e72d-4bba-3c7f-8330-9ad4d29e8dfe">
@@ -185,8 +185,6 @@ defaultFlavor="m1.tiny" defaultImage="728a8bfc-2af7-4e8c-a782-05e292deef81" >
 
 
 The description above is normally introduced not by the user, but by the deployment/configuration framework (e.g., SALSA) as the deployment should be done automatically.
-
-The second difference from simple single-cloud deployment is that when specifying the effects, one needs to also describe the cloud provider on which these effects actually occur:
 
 
 ## Development Guide
