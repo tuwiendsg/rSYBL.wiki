@@ -142,7 +142,13 @@ _Note: in case Java version is less than 7, the following jvm options are needed
 ## Multi-enforcement mechanisms/ Multi-cloud control configuration
 rSYBL can control services which have different service parts (e.g., service topologies/composite components) deployed on different cloud providers. Moreover, rSYBL can also use user-defined control, which can be defined following the steps in the next section, in order to control cloud services.
 
-An example of a client which follows this entire lifecycle is available <a href="https://github.com/tuwiendsg/rSYBL/tree/master/rSYBL-control-service-pom/rSYBL-client/rSYBL%20Python%20clients/multipleEnforcementMechanisms_multiCloud/lifecycle.py">here</a>. The description of the cloud service together with its requirements stays the same, for the case the cloud service is deployed on two clouds with similar functionalities. 
+An example of a client which follows this entire lifecycle, with two clouds, as presented in the figure below, is available <a href="https://github.com/tuwiendsg/rSYBL/tree/master/rSYBL-control-service-pom/rSYBL-client/rSYBL%20Python%20clients/multipleEnforcementMechanisms_multiCloud/lifecycle.py">here</a>. The description of the cloud service together with its requirements stays the same, for the case the cloud service is deployed on two clouds with similar functionalities. 
+***
+<figure>https://raw.githubusercontent.com/tuwiendsg/rSYBL/master/multi-cloudExample.jpg
+<img src="https://github.com/tuwiendsg/rSYBL/blob/master/lifecycle.jpg?raw=true" width="700px" >
+ <figcaption> User interaction with rSYBL</figcaption>
+</figure>
+***
 
 However, there are some differences in terms of effects description and deployment description. 
 
