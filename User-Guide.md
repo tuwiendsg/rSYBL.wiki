@@ -113,7 +113,7 @@ For configuring rSYBL using its predefined, simple XML descriptions, the rSYBL s
 
 1. During runtime, replace existing requirements: **replaceRequirements(cloudServiceID,cloudServiceRequirements)** (PUT method, accepting xml/application)- replace existing requirements with others cloudServiceID cloud service control
 
-#### _TOSCA based configuration_
+#### _TOSCA based_ - in alpha version
 
 For the internal-module based configuration, the rSYBL service exposes a web method called setApplicationDescriptionInfoInternalModel which has as parameter the TOSCA description, including the elasticity requirements injected in the TOSCA description at the necessary level (e.g. entire cloud service, topology/sub-topology level).
 ### File-based configuration
