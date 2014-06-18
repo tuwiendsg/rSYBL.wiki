@@ -110,6 +110,7 @@ For configuring rSYBL using its predefined, simple XML descriptions, the rSYBL s
 
 1. When done, gracefully shut down rSYBL control service: **stopControl(cloudServiceID)** (PUT method, accepting xml/application)- stop cloudServiceID cloud service control
 
+1. During runtime, replace existing requirements: **replaceRequirements(cloudServiceID,cloudServiceRequirements)** (PUT method, accepting xml/application)- replace existing requirements with others cloudServiceID cloud service control
 
 #### _TOSCA based configuration_
 
