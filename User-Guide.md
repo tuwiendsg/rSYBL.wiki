@@ -183,6 +183,7 @@ defaultFlavor="m1.tiny" defaultImage="728a8bfc-2af7-4e8c-a782-05e292deef81" >
 </DeploymentUnit>`
 
 The second difference from simple single-cloud deployment is that when specifying the effects, one needs to also describe the cloud provider on which these effects actually occur:
+
 `"scaleout":{
 		"openstack.scaleOutEffectForDataNode": {
 			"targetUnit":"DataNodeServiceUnit",
