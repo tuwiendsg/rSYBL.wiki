@@ -99,6 +99,7 @@ For configuring rSYBL using its predefined, simple XML descriptions, the rSYBL s
 1. **prepareControl(cloudServiceID)** (PUT method, accepting xml/application)- prepare cloudServiceID cloud service for control
 
 1. **serviceDescription(descriptionInfo)** (PUT method, accepting xml/application) - example of such a description is available <a href="https://raw.githubusercontent.com/tuwiendsg/rSYBL/master/rSYBL-control-service-pom/rSYBL-analysis-engine/src/main/resources/config/serviceDescription.xml">here</a> and is described on the rSYBL <a href="http://www.infosys.tuwien.ac.at/research/viecom/SYBL">webpage</a>.
+
 `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <CloudService id="CloudService">
 	<ServiceTopology id="DataEndServiceTopology">
