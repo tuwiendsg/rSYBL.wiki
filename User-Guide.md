@@ -139,7 +139,9 @@ For deploying and starting rSYBL, there are two options:
 
 _Note: in case Java version is less than 7, the following jvm options are needed -Djsse.enableSNIExtension=false -Djavax.xml.bind.JAXBContext=com.sun.xml.internal.bind.v2.ContextFactory_
 
+<a href="multiCloud"></a>
 ## Multi-enforcement mechanisms/ Multi-cloud control configuration
+
 rSYBL can control services which have different service parts (e.g., service topologies/composite components) deployed on different cloud providers. Moreover, rSYBL can also use user-defined control, which can be defined following the steps in the next section, in order to control cloud services.
 
 An example of a client which follows this entire lifecycle, with two clouds, as presented in the figure below, is available <a href="https://github.com/tuwiendsg/rSYBL/tree/master/rSYBL-control-service-pom/rSYBL-client/rSYBL%20Python%20clients/multipleEnforcementMechanisms_multiCloud/lifecycle.py">here</a>. The description of the cloud service together with its requirements stays the same, for the case the cloud service is deployed on two clouds with similar functionalities. 
@@ -153,7 +155,7 @@ The configuration of enforcement mechanisms for the case above is (complete conf
 
 `MultipleEnforcementPlugins = flexiant:at.ac.tuwien.dsg.rSybl.cloudInteractionUnit.enforcementPlugins.flexiant.EnforcementFlexiantAPI, openstack:at.ac.tuwien.dsg.rSybl.cloudInteractionUnit.enforcementPlugins.openstack.EnforcementOpenstackAPI
 `
-This way, we say that we will refer to the EnforcementFlexiantAPI as flexiant, and to EnforcementOpenstackAPI as openstack, and we will use them both.
+This way, we say that we will refer to the EnforcementFlexiantAPI as flexiant, and to EnforcementOpenstackAPI as openstack, and we will use them both. 
 
 However, there are some differences in terms of effects description and deployment description. The first one is that when specifying capabilities of different nodes, one needs to specify which enforcement mechanism comes from which plugin:
 
@@ -181,46 +183,81 @@ defaultFlavor="m1.tiny" defaultImage="728a8bfc-2af7-4e8c-a782-05e292deef81" >
 	<ElasticityCapability Name="openstack.scaleOut"/>
 
 </DeploymentUnit>
+
 `
+The description above is normally introduced not by the user, but by the deployment/configuration framework (e.g., SALSA) as the deployment should be done automatically.
 
 The second difference from simple single-cloud deployment is that when specifying the effects, one needs to also describe the cloud provider on which these effects actually occur:
 
 `
 "scaleout":{
+
 		"openstack.scaleOutEffectForDataNode": {
+
 			"targetUnit":"DataNodeServiceUnit",
+
 			"effects":{
+
 				"DataNodeServiceUnit": {
+
 						"cpuUsage":-30.0,
+
 						"cost":0.12
+
 						},
+
 				"DataControllerServiceUnit": {
+
 						"cpuUsage":-30.0
+
 						},
+
 				"DataEndServiceTopology": {
+
 						"cpuUsage":-30.0
+
 						}
+
 					}
+
 					},
+
 		"flexiant.scaleOutEffectForEventProcessingServiceUnit": {
+
 			"targetUnit":"EventProcessingServiceUnit",
+
 			"effects":{
+
 				"EventProcessingServiceUnit": {
+
 						"cpuUsage":-40.0,
+
 						"responseTime":-1000.0,
+
 						"throughput":200,
+
 						"cost":0.12
+
 						},
+
 				"EventProcessingServiceTopology": {
+
 						"cpuUsage":-20.0,
+
 						"responseTime":-1000.0,
+
 						"throughput":200,
+
 						"cost":0.12
+
 						}
+
 					}
+
 					}
 
 		},
+
 `
 
 ## Development Guide
