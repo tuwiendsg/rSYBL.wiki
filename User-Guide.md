@@ -23,6 +23,7 @@ For working with simple ganglia plugin some information has to be specified:
 ### MELA Plugin 
 
 * 	The main plugin class implementing MonitoringInterface needs to be specified in the _config.properties_ file:
+
           MonitoringPlugin =  at.ac.tuwien.dsg.rSybl.dataProcessingUnit.monitoringPlugins.melaPlugin.MELA_API
 
           MonitoringServiceURL = http://MELA_HOST_IP:MELA_HOST_PORT/MELA/REST_WS
