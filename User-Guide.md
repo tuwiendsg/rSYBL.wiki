@@ -113,6 +113,12 @@ For configuring rSYBL using its predefined, simple XML descriptions, the rSYBL s
 
 1. During runtime, replace existing requirements: **replaceRequirements(cloudServiceID,cloudServiceRequirements)** (PUT method, accepting xml/application)- replace existing requirements with others cloudServiceID cloud service control
 
+An example of a client which follows this entire lifecycle is available <a href="https://github.com/tuwiendsg/rSYBL/tree/master/rSYBL-control-service-pom/rSYBL-client/rSYBL%20Python%20clients/multipleEnforcementMechanisms_multiCloud/lifecycle.py">here</a>. The description of the cloud service together with its requirements stays the same, for the case the cloud service is deployed on two clouds with similar functionalities. 
+
+However, there are some differences in terms of effects description and deployment description. 
+
+Note: We offer examples of configurations, both multi-cloud and single cloud <a href="https://github.com/tuwiendsg/rSYBL/tree/master/rSYBL-control-service-pom/rSYBL-client/rSYBL%20Python%20clients">here</a>.
+
 #### _TOSCA based_ - in alpha version
 
 For the internal-module based configuration, the rSYBL service exposes a web method called setApplicationDescriptionInfoInternalModel which has as parameter the TOSCA description, including the elasticity requirements injected in the TOSCA description at the necessary level (e.g. entire cloud service, topology/sub-topology level).
@@ -135,7 +141,7 @@ For deploying and starting rSYBL, there are two options:
 
 3. Run rSYBL-service which can be found on the root of rSYBL repo (this works in Linux-based systems)
 
-Note: in case Java version is less than 7, the following jvm options are needed -Djsse.enableSNIExtension=false -Djavax.xml.bind.JAXBContext=com.sun.xml.internal.bind.v2.ContextFactory
+_Note: in case Java version is less than 7, the following jvm options are needed -Djsse.enableSNIExtension=false -Djavax.xml.bind.JAXBContext=com.sun.xml.internal.bind.v2.ContextFactory_
 ## Multi-enforcement mechanisms/ Multi-cloud control configuration
 rSYBL can control services which have different service parts (e.g., service topologies/composite components) deployed on different cloud providers. Moreover, rSYBL can also use user-defined control, which can be defined following the steps in the next section, in order to control cloud services.
 
