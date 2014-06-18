@@ -159,7 +159,7 @@ This way, we say that we will refer to the EnforcementFlexiantAPI as flexiant, a
 
 However, there are some differences in terms of effects description and deployment description. The first one is that when specifying capabilities of different nodes, one needs to specify which enforcement mechanism comes from which plugin:
 
-<lala>
+deploymentDescription:
 
 <DeploymentUnit serviceUnitID="EventProcessingServiceUnit" 
 defaultFlavor="m1.tiny" defaultImage="d279e72d-4bba-3c7f-8330-9ad4d29e8dfe">
@@ -185,82 +185,11 @@ defaultFlavor="m1.tiny" defaultImage="728a8bfc-2af7-4e8c-a782-05e292deef81" >
 
 </DeploymentUnit>
 
-</lala>
 
 The description above is normally introduced not by the user, but by the deployment/configuration framework (e.g., SALSA) as the deployment should be done automatically.
 
 The second difference from simple single-cloud deployment is that when specifying the effects, one needs to also describe the cloud provider on which these effects actually occur:
 
-<lala>
-
-"scaleout":{
-
-		"openstack.scaleOutEffectForDataNode": {
-
-			"targetUnit":"DataNodeServiceUnit",
-
-			"effects":{
-
-				"DataNodeServiceUnit": {
-
-						"cpuUsage":-30.0,
-
-						"cost":0.12
-
-						},
-
-				"DataControllerServiceUnit": {
-
-						"cpuUsage":-30.0
-
-						},
-
-				"DataEndServiceTopology": {
-
-						"cpuUsage":-30.0
-
-						}
-
-					}
-
-					},
-
-		"flexiant.scaleOutEffectForEventProcessingServiceUnit": {
-
-			"targetUnit":"EventProcessingServiceUnit",
-
-			"effects":{
-
-				"EventProcessingServiceUnit": {
-
-						"cpuUsage":-40.0,
-
-						"responseTime":-1000.0,
-
-						"throughput":200,
-
-						"cost":0.12
-
-						},
-
-				"EventProcessingServiceTopology": {
-
-						"cpuUsage":-20.0,
-
-						"responseTime":-1000.0,
-
-						"throughput":200,
-
-						"cost":0.12
-
-						}
-
-					}
-
-					}
-
-		},
-</lala>
 
 ## Development Guide
 For customizing r-SYBL in what Monitoring and Enforcement is concerned, the following steps need to be followed. 
