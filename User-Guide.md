@@ -39,12 +39,19 @@ Current version of rSYBL has the following plugins:
 * DryRun, for testing purposes. It outputs the actions rSYBL would like to enforce, without further enforcement.
 
 The OpenStack enforcement plugin needs to be specified in _config.properties_ 
+
       EnforcementPlugin =  at.ac.tuwien.dsg.rSybl.cloudInteractionUnit.enforcementPlugins.openstack.EnforcementOpenstackAPI 
+
       CertificateName= e.g., mycert - The name of the certificate used 
+
       CertificatePath=e.g., config/mycert.pem - The path towards the certificate
+
       CloudAPIType = e.g., openstack-nova -  Type of the cloud middleware used
+
       CloudAPIEndpoint= e.g., in this case DSG local cloud 	 http://openstack.infosys.tuwien.ac.at:5000/v2.0 - Endpoint for accessing the cloud infrastructure
+
       CloudUser= e.g., georgiana.copil - Username for accessing cloud infrastructure 
+
       CloudPassword= e.g., georgianaPassword - Password for accessing cloud infrastructure  
 
 The Flexiant enforcement plugin needs to be specified in _config.properties_ 
