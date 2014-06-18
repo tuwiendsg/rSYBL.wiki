@@ -161,15 +161,15 @@ However, there are some differences in terms of effects description and deployme
 
 	<AssociatedVM IP="109.231.122.250" UUID="131627fe-d5f3-3518-8bf5-7d16a932df8c"/>
 
-		<AssociatedVM IP="109.231.122.251" UUID="9c99d99b-b2c4-30ee-a87f-67e7370291ad"/>	
+	<AssociatedVM IP="109.231.122.251" UUID="9c99d99b-b2c4-30ee-a87f-67e7370291ad"/>	
 
 	<ElasticityCapability Name="flexiant.scaleIn"/>
 
 	<ElasticityCapability Name="flexiant.scaleOut"/>
 
-	</DeploymentUnit>
+</DeploymentUnit>
 
-	<DeploymentUnit serviceUnitID="DataNodeServiceUnit" defaultFlavor="m1.tiny" defaultImage="728a8bfc-2af7-4e8c-a782-05e292deef81" >
+<DeploymentUnit serviceUnitID="DataNodeServiceUnit" defaultFlavor="m1.tiny" defaultImage="728a8bfc-2af7-4e8c-a782-05e292deef81" >
 
 	<AssociatedVM IP="10.99.0.91"/>
 
@@ -177,7 +177,7 @@ However, there are some differences in terms of effects description and deployme
 
 	<ElasticityCapability Name="openstack.scaleOut"/>
 
-	</DeploymentUnit>
+</DeploymentUnit>
 
 ## Development Guide
 For customizing r-SYBL in what Monitoring and Enforcement is concerned, the following steps need to be followed. 
