@@ -100,33 +100,17 @@ For configuring rSYBL using its predefined, simple XML descriptions, the rSYBL s
 
 1. **serviceDescription(descriptionInfo)** (PUT method, accepting xml/application) - example of such a description is available <a href="https://raw.githubusercontent.com/tuwiendsg/rSYBL/master/rSYBL-control-service-pom/rSYBL-analysis-engine/src/main/resources/config/serviceDescription.xml">here</a> and is described on the rSYBL <a href="http://www.infosys.tuwien.ac.at/research/viecom/SYBL">webpage</a>.
 
-`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<CloudService id="CloudService">
-	<ServiceTopology id="DataEndServiceTopology">
-		<SYBLDirective Constraints="Co1:CONSTRAINT latency &lt; 0.5 ms;Co2:CONSTRAINT cpuUsage &lt; 83 %"/>
-			<Relationship>
-			<Master>DataControllerServiceUnit</Master>
-			<Slave>DataNodeServiceUnit</Slave>
-		</Relationship>
-		<ServiceUnit id="DataControllerServiceUnit" />
-		<ServiceUnit id="DataNodeServiceUnit" >
-		<SYBLDirective Strategies="St3:STRATEGY CASE cpuUsage &lt; 40 % : scalein"/>
-		</ServiceUnit>
-	</ServiceTopology>
-	<ServiceTopology id="EventProcessingServiceTopology">
-			<SYBLDirective Constraints="Co3:CONSTRAINT responseTime &lt; 350 ms" Strategies="St1:STRATEGY CASE cost &lt; 0.5 : maximize(throughput)"  />
-		<Relationship>
-			<Master>LoadBalancerServiceUnit</Master>
-			<Slave>EventProcessingServiceUnit</Slave>
-		</Relationship>
-		<ServiceUnit id="LoadBalancerServiceUnit" />
-		<ServiceUnit id="EventProcessingServiceUnit" >
-				<SYBLDirective Strategies="St2:STRATEGY CASE responseTime &lt; 360 ms AND throughput &lt; 400 : scalein" />					
-		</ServiceUnit>
-	</ServiceTopology>
-</CloudService>
-`
+1. **serviceDeployment(deploymentInfo)** (PUT method, accepting xml/application) - example of such a description is available <a href="https://github.com/tuwiendsg/rSYBL/blob/master/rSYBL-control-service-pom/rSYBL-analysis-engine/src/main/resources/config/newDeploymentDescription.xml">here</a> and is described on the rSYBL <a href="http://www.infosys.tuwien.ac.at/research/viecom/SYBL">webpage</a>.
  
+1. _Optional_: **metricsCompositionRules(metricsCompositionRules)** (PUT method, accepting xml/application) - example of such a description is available <a href="https://github.com/tuwiendsg/rSYBL/blob/master/rSYBL-control-service-pom/rSYBL-analysis-engine/src/main/resources/config/compositionRules.xml">here</a> and is described on the MELA <a href="tuwiendsg.github.io/MELA">webpage</a>.
+
+1. _Optional_: **elasticityCapabilitiesEffects(elasticityCapabilitiesEffects)** (PUT method, accepting json/application) - example of such a description is available <a href="https://github.com/tuwiendsg/rSYBL/blob/master/rSYBL-control-service-pom/rSYBL-analysis-engine/src/main/resources/config/effects.json">here</a> and is described on the rSYBL<a href="tuwiendsg.github.io/MELA">webpage</a>.
+
+1. **startControl(cloudServiceID)** (PUT method, accepting xml/application)- start cloudServiceID cloud service control
+
+1. When done, gracefully shut down rSYBL control service: **stopControl(cloudServiceID)** (PUT method, accepting xml/application)- stop cloudServiceID cloud service control
+
+
 #### _TOSCA based configuration_
 
 For the internal-module based configuration, the rSYBL service exposes a web method called setApplicationDescriptionInfoInternalModel which has as parameter the TOSCA description, including the elasticity requirements injected in the TOSCA description at the necessary level (e.g. entire cloud service, topology/sub-topology level).
