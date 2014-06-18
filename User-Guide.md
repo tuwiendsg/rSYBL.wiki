@@ -136,10 +136,14 @@ For deploying and starting rSYBL, there are two options:
 3. Run rSYBL-service which can be found on the root of rSYBL repo (this works in Linux-based systems)
 
 Note: in case Java version is less than 7, the following jvm options are needed -Djsse.enableSNIExtension=false -Djavax.xml.bind.JAXBContext=com.sun.xml.internal.bind.v2.ContextFactory
+## Multi-enforcement mechanisms/ Multi-cloud control configuration
+rSYBL can control services which have different service parts (e.g., service topologies/composite components) deployed on different cloud providers. Moreover, rSYBL can also use user-defined control, which can be defined following the steps in the next section, in order to control cloud services.
+
 
 ## Development Guide
 For customizing r-SYBL in what Monitoring and Enforcement is concerned, the following steps need to be followed. 
 
 For creating new plugins, an API of the plugin needs to implement the MonitoringInterface and respectively EnforcementInterface.  The basic metrics and actions appear by name, while the ones which are specific to the applications/plugins are to be interfaced through getMetric and enforceAction actions.
 Moreover, the needed configuration data needs to be added and processed from the config file of the Analysis Engine, which is the main module of rSYBL tool. 
-After adding new plugins, the rSYBL tool needs to be recompiled and re-deployed.
+
+After adding new plugins, the rSYBL tool needs to be recompiled and re-deployed, and these plugins need to be specified in _config.properties_ and associated, in the case of the enforcement plugin, in the deployment description, with the node (e.g., service unit, service topology) which exposes this implemented capability. 
