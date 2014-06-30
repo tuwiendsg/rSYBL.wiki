@@ -1,6 +1,6 @@
-<figure>
+<a href="www.infosys.tuwien.ac.at/research/viecom/SYBL"><figure>
 <img src="https://github.com/tuwiendsg/rSYBL/blob/master/logo.png?raw=true" width="200px" >
-</figure>
+</figure></a>
 
 <a href="https://github.com/tuwiendsg/rSYBL/wiki/User-Guide">rSYBL guide</a>
 
