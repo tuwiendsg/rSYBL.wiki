@@ -1,7 +1,7 @@
-## R-SYBL Deployment & Configuration
 <figure>
 <img src="https://github.com/tuwiendsg/rSYBL/blob/master/logo.png?raw=true" width="200px" >
 </figure>
+## R-SYBL Deployment & Configuration
 ***
 rSYBL exposes a RESTful API for interaction with the users, the lifecycle of an interaction being presented below, the service being produced by rSYBL Analysis component
 ***
