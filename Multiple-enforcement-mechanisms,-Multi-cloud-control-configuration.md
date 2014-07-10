@@ -1,13 +1,13 @@
 rSYBL can control services which have different service parts (e.g., service topologies/composite components) deployed on different cloud providers. Moreover, rSYBL can also use user-defined control, which can be defined following the steps in the next section, in order to control cloud services.
 
-An example of a client which follows this entire lifecycle, with two clouds, as presented in the figure below, is available <a href="https://github.com/tuwiendsg/rSYBL/tree/master/rSYBL-control-service-pom/rSYBL-client/rSYBL%20Python%20clients/multipleEnforcementMechanisms_multiCloud/lifecycle.py">here</a>. The description of the cloud service together with its requirements stays the same, for the case the cloud service is deployed on two clouds with similar functionalities. 
+An example of a client which follows this entire lifecycle, with two clouds, as presented in the figure below, is available <a href="https://github.com/tuwiendsg/rSYBL/tree/master/starting%20rSYBL/rSYBL%20Python%20clients/multipleEnforcementMechanisms_multiCloud/lifecycle.py">here</a>. The description of the cloud service together with its requirements stays the same, for the case the cloud service is deployed on two clouds with similar functionalities. 
 ***
 <figure>
 <img src="https://raw.githubusercontent.com/tuwiendsg/rSYBL/master/docs/multi-cloudExample.jpg?raw=true" width="700px" >
  <figcaption> User interaction with rSYBL</figcaption>
 </figure>
 ***
-The configuration of enforcement mechanisms for the case above is (complete config file available <a href="https://github.com/tuwiendsg/rSYBL/blob/master/rSYBL-control-service-pom/rSYBL-client/rSYBL%20Python%20clients/config_multiCloud.properties">here</a>)
+The configuration of enforcement mechanisms for the case above is (complete config file available <a href="https://github.com/tuwiendsg/rSYBL/tree/master/starting%20rSYBL/rSYBL%20Python%20clients/config_multiCloud.properties">here</a>)
 
 MultipleEnforcementPlugins = flexiant:at.ac.tuwien.dsg.rSybl.cloudInteractionUnit.enforcementPlugins.flexiant.EnforcementFlexiantAPI, openstack:at.ac.tuwien.dsg.rSybl.cloudInteractionUnit.enforcementPlugins.openstack.EnforcementOpenstackAPI
 
