@@ -3,7 +3,7 @@
 rSYBL exposes a RESTful API for interaction with the users, the lifecycle of an interaction being presented below, the service being produced by rSYBL Analysis component
 ***
 <figure>
-<img src="https://github.com/tuwiendsg/rSYBL/blob/master/lifecycle.jpg?raw=true" width="700px" >
+<img src="https://github.com/tuwiendsg/rSYBL/blob/master/docs/lifecycle.jpg?raw=true" width="700px" >
  <figcaption> User interaction with rSYBL</figcaption>
 </figure>
 ***
