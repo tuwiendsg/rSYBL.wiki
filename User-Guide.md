@@ -112,7 +112,7 @@ For configuring rSYBL using its predefined, simple XML descriptions, the rSYBL s
 
 1. During runtime, replace existing requirements: **replaceRequirements(cloudServiceID,cloudServiceRequirements)** (PUT method, accepting xml/application)- replace existing requirements with others cloudServiceID cloud service control
 
-Note: We offer examples of the needed sequence of calls in order to successfully initialize the control for a cloud service, both multi-cloud and single cloud <a href="https://github.com/tuwiendsg/rSYBL/tree/master/rSYBL-control-service-pom/rSYBL-client/rSYBL%20Python%20clients">here</a>.
+Note: We offer examples of the needed sequence of calls in order to successfully initialize the control for a cloud service, both multi-cloud and single cloud <a href="https://github.com/tuwiendsg/rSYBL/tree/master/starting%20rSYBL/rSYBL%20Python%20clients">here</a>.
 
 #### _TOSCA based_ - in alpha version
 
