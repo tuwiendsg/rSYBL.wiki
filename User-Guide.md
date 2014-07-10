@@ -150,7 +150,7 @@ An example of a client which follows this entire lifecycle, with two clouds, as 
  <figcaption> User interaction with rSYBL</figcaption>
 </figure>
 ***
-The configuration of enforcement mechanisms for the case above is (complete config file available <a href="https://github.com/tuwiendsg/rSYBL/blob/master/rSYBL-control-service-pom/rSYBL-client/rSYBL%20Python%20clients/config_multiCloud.properties">here</a>)
+The configuration of enforcement mechanisms for the case above is (complete config file available <a href="https://github.com/tuwiendsg/rSYBL/tree/master/starting%20rSYBL/rSYBL%20Python%20clients/config_multiCloud.properties">here</a>)
 
 MultipleEnforcementPlugins = flexiant:at.ac.tuwien.dsg.rSybl.cloudInteractionUnit.enforcementPlugins.flexiant.EnforcementFlexiantAPI, openstack:at.ac.tuwien.dsg.rSybl.cloudInteractionUnit.enforcementPlugins.openstack.EnforcementOpenstackAPI
 
