@@ -3,7 +3,7 @@ rSYBL can control services which have different service parts (e.g., service top
 An example of a client which follows this entire lifecycle, with two clouds, as presented in the figure below, is available <a href="https://github.com/tuwiendsg/rSYBL/tree/master/rSYBL-control-service-pom/rSYBL-client/rSYBL%20Python%20clients/multipleEnforcementMechanisms_multiCloud/lifecycle.py">here</a>. The description of the cloud service together with its requirements stays the same, for the case the cloud service is deployed on two clouds with similar functionalities. 
 ***
 <figure>
-<img src="https://raw.githubusercontent.com/tuwiendsg/rSYBL/master/multi-cloudExample.jpg?raw=true" width="700px" >
+<img src="https://raw.githubusercontent.com/tuwiendsg/rSYBL/master/docs/multi-cloudExample.jpg?raw=true" width="700px" >
  <figcaption> User interaction with rSYBL</figcaption>
 </figure>
 ***
