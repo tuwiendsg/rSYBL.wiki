@@ -2,4 +2,4 @@ Please consult rSYBL's user guide <a href="https://github.com/tuwiendsg/rSYBL/wi
 
 Check how you can control different parts of your application deployed on different clouds <a href="https://github.com/tuwiendsg/rSYBL/wiki/Multiple-enforcement-mechanisms,-Multi-cloud-control-configuration">here</a>
 
-If you are looking into <b>developing</b> new features for rSYBL, please check the <a href="https://github.com/tuwiendsg/rSYBL/wiki/Development-Guide">documentation</a>. For any kind of issues, please get in <a href="mailto:e.copil@dsg.tuwien.ac.at">contact</a> with us. 
+If you are looking into <b>developing</b> new features for rSYBL, please check the <a href="https://github.com/tuwiendsg/rSYBL/wiki/Development-Guide">Development Guide</a>. Since rSYBL is developed with a plug-in based structure, developing further enforcement/monitoring mechanisms or decision algorithms is quite simple. Although we are trying to maintain it up-to date, we might miss some details. For any kind of issues, please get in <a href="mailto:e.copil@dsg.tuwien.ac.at">contact</a> with us. 
